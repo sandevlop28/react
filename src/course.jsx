@@ -1,20 +1,28 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function Course(props) {
-  const [purchased, setpurchased] = useState(false);
-  const [count, setcount] = useState(0);
+  const [purchased, setPurchased] = useState(false);
+  const [count, setCount] = useState(0);
+
+  // Runs whenever 'purchased' changes for this specific course
+  useEffect(() => {
+    if (purchased) {
+      console.log(`${props.name} status changed to purchased!`);
+    }
+  }, [purchased, props.name]);
 
   function onbuy(discount) {
     console.log(props.name, "purchase", discount, "discount%");
-    setpurchased(true);
+    setPurchased(true);
   }
 
   const increment = () => {
-    setcount((x) => x + 1);
+    setCount((x) => x + 1);
   };
 
   const decrement = () => {
-    setcount((x) => x - 1);
+    // Prevents stock from going below 0
+    setCount((x) => Math.max(0, x - 1));
   };
 
   return (
@@ -30,7 +38,8 @@ function Course(props) {
       <div>
         <button onClick={decrement}>-</button>
         <span> stock: {count} </span>
-        <button onClick={increment}>+</button> <br /><br />
+        <button onClick={increment}>+</button> <br />
+        <br />
         <button onClick={() => props.delete(props.id)}>delete</button>
       </div>
     </div>
@@ -38,4 +47,3 @@ function Course(props) {
 }
 
 export default Course;
-

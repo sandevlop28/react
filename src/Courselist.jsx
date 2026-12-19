@@ -1,45 +1,21 @@
-import { useState } from "react";
-import Course from "./course";
-import images from "./assets/images.jpg";
-import images2 from "./assets/images2.jpg";
-import images3 from "./assets/images3.jpg";
+import { useState, useEffect } from "react";
+ import Course from "./course";
+import useFetch from "./datafetch";
 
 function Courselist() {
-  const [courses, setCourses] = useState([
-    {
-      id: 1,
-      name: "PYTHON",
-      price: "$1500",
-      image: images,
-      show: true,
-      ratings: "RATE ⭐⭐⭐",
-    },
-    {
-      id: 2,
-      name: "JAVASCRIPT",
-      price: "$1200",
-      image: images2,
-      show: true,
-      ratings: "RATE ⭐⭐⭐⭐",
-    },
-    {
-      id: 3,
-      name: "REACT",
-      price: "$1800",
-      image: images3,
-      show: true,
-      ratings: "RATE ⭐⭐⭐⭐⭐",
-    },
-  ]);
+  const { data: courses, setData: setCourses, error } = useFetch("http://localhost:3000/course");
 
   function handling(id) {
     const newCourses = courses.filter((cor) => cor.id !== id);
     setCourses(newCourses);
   }
 
+  if (error) {
+    return <p style={{ color: "red", fontWeight: "bold" }}>Error: {error}</p>;
+  }
+
   const sortedCourses = [...courses].sort(
-    (x, y) =>
-      Number(y.price.replace("$", "")) - Number(x.price.replace("$", ""))
+    (x, y) => Number(y.price.replace("$", "")) - Number(x.price.replace("$", ""))
   );
 
   const courseslist = sortedCourses.map((cor) => (
