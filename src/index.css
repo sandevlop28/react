@@ -1,31 +1,16 @@
-.book {
-  background-color: #f4f4d7;
-  max-width: 240px;
-  padding: 25px;
-  border: 1px solid #555;
-  border-radius: 5px;
-  text-align: center;
-  font-family: Arial, sans-serif;
-  margin: 10px;
-  display: inline-block;
-  margin-left: 0%;
+* {
+  box-sizing: border-box;
 }
 
-.book img {
-  width: 100%;
-  height: auto;
-  display: block;
-  margin-bottom: 15px;
-}
-
-.book h3 {
-  margin: 10px 0;
-  font-size: 18px;
-  color: #000;
-}
-
-.book p {
-  font-size: 14px;
-  color: #222;
+body {
   margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f7f8fa;
+  color: #282c3f;
 }
+
+input,
+button {
+  font: inherit;
+}
+
