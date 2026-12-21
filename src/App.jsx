@@ -1,16 +1,27 @@
-import Navbar from "./navbar";
-import Course from "./course";
-import images from "./assets/images.jpg";
-import images2 from "./assets/images2.jpg";
-import images3 from "./assets/images3.jpg";
-import Footer from "./Footer";
-import Courselist from "./Courselist";
+import { Routes, Route } from "react-router";
 
+import Navbar from './components/Navbar';
+
+import Home from './pages/Home';
+import Restaurant from './pages/Restaurant';
+import Cart from './pages/Cart';
+import Profile from './pages/Profile';
+import OrderTracking from './pages/OrderTracking';
+
+import './App.css';
 
 function App() {
   return (
     <>
-     <Courselist/>
+      <Navbar />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/restaurant" element={<Restaurant />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/tracking" element={<OrderTracking />} />
+      </Routes>
     </>
   );
 }
