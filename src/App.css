@@ -134,74 +134,10 @@
 
 /* Restaurant Page */
 
-.restaurant-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 30px;
-}
-
-.restaurant-row {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  background-color: white;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-}
-
-.restaurant-emoji {
-  font-size: 48px;
-}
-
-.restaurant-row-details {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.restaurant-row-details h3 {
-  margin: 0 0 8px;
-}
-
-.restaurant-row-details p {
-  margin: 0;
-  color: #686b78;
-}
 
 /* Cart Page */
 
-.empty-cart {
-  text-align: center;
-  padding: 70px 20px;
-  background-color: white;
-  border-radius: 20px;
-  margin-top: 30px;
-}
 
-.cart-icon {
-  font-size: 90px;
-}
-
-.empty-cart p {
-  color: #686b78;
-  margin-bottom: 30px;
-}
-
-.primary-btn {
-  display: inline-block;
-  background-color: #fc8019;
-  color: white;
-  padding: 14px 24px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.primary-btn:hover {
-  background-color: #e36b0a;
-}
 
 /* Profile Page */
 
