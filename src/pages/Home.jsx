@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { Link } from "react-router";
 import restaurants from "../data/restaurants";
 
 function Home() {
@@ -48,19 +49,25 @@ function Home() {
 
       <div className="restaurant-grid">
         {filteredRestaurants.map((restaurant) => (
-          <article className="restaurant-card" key={restaurant.id}>
-            <div className="food-image">{restaurant.image}</div>
+          <Link
+            to="/restaurant"
+            key={restaurant.id}
+            className="block"
+          >
+            <article className="restaurant-card">
+              <div className="food-image">{restaurant.image}</div>
 
-            <div className="restaurant-details">
-              <h3>{restaurant.name}</h3>
-              <p className="food-name">{restaurant.food}</p>
+              <div className="restaurant-details">
+                <h3>{restaurant.name}</h3>
+                <p className="food-name">{restaurant.food}</p>
 
-              <div className="restaurant-info">
-                <span className="rating">⭐ {restaurant.rating}</span>
-                <span>🕒 {restaurant.deliveryTime} mins</span>
+                <div className="restaurant-info">
+                  <span className="rating">⭐ {restaurant.rating}</span>
+                  <span>🕒 {restaurant.deliveryTime} mins</span>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+          </Link>
         ))}
       </div>
 
